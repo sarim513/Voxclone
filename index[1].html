@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>VoxClone Studio - AI Voice Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#050505">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+    }
+    /* Hide scrollbars but keep functionality */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pre-loader styles */
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+    .scanner-line {
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #6366f1, transparent);
+      position: relative;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .scanner-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      animation: scan 1.5s infinite;
+    }
+    @keyframes scan {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <!-- Neural Bootloader -->
+  <div id="boot-loader">
+    <div style="font-weight: 900; font-size: 2rem; font-style: italic; letter-spacing: -0.05em;">
+      VoxClone<span style="color: #6366f1;">.</span>
+    </div>
+    <div class="scanner-line"></div>
+    <div style="margin-top: 15px; font-size: 10px; font-weight: 900; color: #444; text-transform: uppercase; letter-spacing: 0.3em;">
+      Initializing Neural Gateway
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script>
+    // Remove loader once React mounts
+    window.addEventListener('load', () => {
+      // Small delay for smooth transition
+      setTimeout(() => {
+        const loader = document.getElementById('boot-loader');
+        if (loader) loader.style.opacity = '0';
+        setTimeout(() => loader?.remove(), 500);
+      }, 1000);
+    });
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
